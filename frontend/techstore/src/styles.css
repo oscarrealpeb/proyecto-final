@@ -1,0 +1,33 @@
+/* src/styles.css */
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+/* ==== Reset básico ==== */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* No usar flex en body/app-root */
+body {
+  display: block !important;
+}
+
+app-root {
+  display: block;
+}
+
+/* Fuente global */
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Contenedor global */
+.app-container {
+  width: 100%;
+  max-width: auto;
+  margin: 0 auto;
+  padding: 0;
+}
+

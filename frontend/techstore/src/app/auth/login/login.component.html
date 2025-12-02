@@ -1,0 +1,49 @@
+<app-navbar></app-navbar>
+
+
+<!-- TOAST GLOBAL -->
+<p-toast></p-toast>
+
+<div class="login-wrapper">
+  <p-card header="Iniciar sesión" class="login-card">
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+
+      <!-- CORREO -->
+      <div class="field">
+        <label for="correo">Correo</label>
+        <input id="correo" pInputText formControlName="correo" placeholder="correo@ejemplo.com" fluid  [invalid]="campoInvalido('correo')"/>
+        <p-message *ngIf="campoInvalido('correo')" severity="error" size="small" variant="simple">
+          Correo inválido
+        </p-message>
+      </div>
+
+      <!-- CONTRASEÑA -->
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <p-password id="password" formControlName="password" [feedback]="false" fluid [toggleMask]="true"
+          autocomplete="new-password" [invalid]="campoInvalido('password')"></p-password>
+        <p-message *ngIf="campoInvalido('password')" severity="error" size="small" variant="simple">
+          Campo obligatorio
+        </p-message>
+      </div>
+
+      <!-- BOTÓN -->
+      <div class="btn-center">
+        <p-button label="Ingresar" severity="primary" styleClass="btn-login-solid" type="submit"
+          [disabled]="form.invalid || cargando">
+        </p-button>
+      </div>
+
+      <!-- ENLACE A REGISTRO -->
+      <div class="register-link">
+        ¿No tienes cuenta?
+        <a [routerLink]="['/register']">Crear cuenta</a>
+      </div>
+
+    </form>
+
+  </p-card>
+</div>
+
+<app-footer></app-footer>

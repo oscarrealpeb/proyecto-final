@@ -1,0 +1,85 @@
+<app-navbar></app-navbar>
+
+<main class="home-main">
+
+  <!-- HERO -->
+  <section class="hero flex flex-column justify-center align-items-center">
+
+    <h1 class="hero-title">Bienvenido a <span>ZeroDay</span></h1>
+    <p class="hero-subtitle">Encuentra laptops, periféricos y accesorios al mejor precio.</p>
+
+    <!--  BUSCADOR -->
+    <div class="search-container">
+      <p-iconField iconPosition="left"  >
+        <i class="pi pi-search" pIconFieldIcon></i>
+        <input pInputText
+               type="text"
+               placeholder="Buscar productos..."
+               [(ngModel)]="terminoBusqueda"
+               (keyup.enter)="buscar()" />
+      </p-iconField>
+    </div>
+
+  </section>
+
+  <!-- DIVIDER -->
+  <p-divider></p-divider>
+
+  <!-- SECCIÓN DE INFORMACIÓN DESTACADA -->
+  <section class="info-cards-section">
+    <div class="cards-container">
+  
+      <!-- CARD 1 -->
+      <p-card class="info-card">
+        <ng-template pTemplate="header">
+          <img src="https://image2url.com/images/1763871280747-29c71ece-79cf-4184-b06f-ad5ed1e5fa1e.png" alt="Domicilios ZeroDay" />
+        </ng-template>
+  
+        <h3>Domicilios rápidos</h3>
+        <p class="subtitle">Contraentrega • Dirección obligatoria</p>
+        <p class="text">
+          Enviamos a todo Colombia con entrega contraentrega.
+          Al registrarte podrás ingresar tu dirección para recibir tus productos
+          de forma segura y confiable.
+        </p>
+      </p-card>
+  
+      <!-- CARD 2 -->
+      <p-card class="info-card">
+        <ng-template pTemplate="header">
+          <img src="https://image2url.com/images/1763871602147-5631e0ee-b586-4686-997b-c614156f7688.png" alt="Soporte ZeroDay" />
+        </ng-template>
+  
+        <h3>Soporte por WhatsApp</h3>
+        <p class="subtitle">Atención personalizada</p>
+        <p class="text">
+          Te asesoramos antes, durante y después de tu compra mediante WhatsApp.
+          Podemos ayudarte a resolver dudas sobre productos, envíos y disponibilidad.
+        </p>
+      </p-card>
+  
+      <!-- CARD 3 -->
+      <p-card class="info-card">
+        <ng-template pTemplate="header">
+          <img src="https://image2url.com/images/1763871845261-41fefece-33dd-4fc2-853e-320f6cd6de18.png" alt="Compra segura ZeroDay" />
+        </ng-template>
+  
+        <h3>Compra segura</h3>
+        <p class="subtitle">Registro obligatorio</p>
+        <p class="text">
+          Para comprar debes iniciar sesión o crear una cuenta.
+          De esta forma verificamos tu identidad y dirección, garantizando una
+          entrega contraentrega segura y confiable.
+        </p>
+      </p-card>
+  
+    </div>
+  </section>
+
+
+
+
+
+</main>
+
+<app-footer></app-footer>

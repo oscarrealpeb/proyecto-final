@@ -1,0 +1,36 @@
+.img-tabla {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.preview-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.detalles {
+    white-space: pre-line;
+    margin-top: 1rem;
+}
+
+/* Toda la página en columna */
+.layout-productos {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenido que crece */
+.contenido-productos {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Asegurar que nada empuje el footer */
+.p-4 {
+    flex: 1;
+}

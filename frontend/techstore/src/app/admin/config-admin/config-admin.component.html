@@ -1,0 +1,92 @@
+<p-toast></p-toast>
+
+<div *ngIf="form" class="config-container">
+
+    <p-card header="Configuración del Administrador">
+
+        <form [formGroup]="form" class="flex flex-column gap-4">
+
+            <!-- NOMBRES -->
+            <div class="campo">
+                <label for="nombres">Nombres</label>
+                <input id="nombres" pInputText formControlName="nombres" [invalid]="campoInvalido('nombres')" />
+                <p-message *ngIf="campoInvalido('nombres')" severity="error" size="small" variant="simple">
+                    Campo obligatorio.
+                </p-message>
+            </div>
+
+            <!-- APELLIDOS -->
+            <div class="campo">
+                <label for="apellidos">Apellidos</label>
+                <input id="apellidos" pInputText formControlName="apellidos" [invalid]="campoInvalido('apellidos')" />
+                <p-message *ngIf="campoInvalido('apellidos')" severity="error" size="small" variant="simple">
+                    Campo obligatorio.
+                </p-message>
+            </div>
+
+            <!-- CORREO -->
+            <div class="campo">
+                <label for="correo">Correo</label>
+                <input id="correo" pInputText formControlName="correo" [invalid]="campoInvalido('correo')" />
+                <p-message *ngIf="campoInvalido('correo')" severity="error" size="small" variant="simple">
+                    Correo inválido.
+                </p-message>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="campo">
+                <label for="password">Nueva contraseña (opcional)</label>
+
+                <p-password inputId="password" formControlName="password" [toggleMask]="true" [feedback]="false" fluid
+                    [invalid]="campoInvalido('password')">
+                </p-password>
+
+                <p-message *ngIf="campoInvalido('password')" severity="error" size="small" variant="simple">
+                    La contraseña debe tener mínimo 6 caracteres.
+                </p-message>
+            </div>
+
+            <!-- CONFIRMAR PASSWORD -->
+            <div class="campo">
+                <label for="confirmarPassword">Confirmar contraseña</label>
+
+                <p-password inputId="confirmarPassword" formControlName="confirmarPassword" [toggleMask]="true"
+                    [feedback]="false" fluid
+                    [invalid]="form.hasError('noCoinciden') && form.get('confirmarPassword')?.touched">
+                </p-password>
+
+                <p-message *ngIf="form.hasError('noCoinciden') && form.get('confirmarPassword')?.touched"
+                    severity="error" size="small" variant="simple">
+                    Las contraseñas no coinciden.
+                </p-message>
+            </div>
+
+            <!-- BOTÓN GUARDAR -->
+            <p-button label="Guardar cambios" (click)="abrirDialog()" [disabled]="
+                        form.pristine ||
+                        (
+                          (form.get('password')?.dirty || form.get('confirmarPassword')?.dirty) &&
+                          (campoInvalido('password') || form.hasError('noCoinciden'))
+                        )
+                      ">
+            </p-button>
+
+        </form>
+    </p-card>
+</div>
+
+<!-- DIALOG -->
+<p-dialog header="Confirmar contraseña" [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '350px' }">
+
+    <p>Ingresa tu contraseña para continuar:</p>
+
+    <p-password id="confirmDialogPass" [(ngModel)]="passwordConfirm" class="w-full mt-3" [toggleMask]="true"
+        [feedback]="false" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </p-password>
+
+    <div class="flex justify-end gap-2 mt-4">
+        <p-button label="Cancelar" severity="secondary" (click)="dialogVisible = false"></p-button>
+        <p-button label="Confirmar" (click)="confirmarPassword()"></p-button>
+    </div>
+
+</p-dialog>

@@ -1,0 +1,64 @@
+<div class="admin-container flex flex-column align-items-center justify-content-center">
+
+    <h1 class="titulo mb-4">Panel de Administración</h1>
+
+    <div class="card-container flex flex-column md:flex-column gap-4">
+
+        <!-- Gestionar Productos -->
+        <p-card class="admin-card">
+            <ng-template pTemplate="title">
+                Gestionar Productos
+            </ng-template>
+
+            <ng-template pTemplate="content">
+                <p>Crear, editar o eliminar productos de la tienda.</p>
+            </ng-template>
+
+            <ng-template pTemplate="footer">
+                <p-button label="Entrar" (click)="irGestionar()"></p-button>
+            </ng-template>
+        </p-card>
+
+        <!-- Dashboard -->
+        <p-card class="admin-card">
+            <ng-template pTemplate="title">
+                Dashboard
+            </ng-template>
+
+            <ng-template pTemplate="content">
+                <p>Visualiza estadísticas generales del sistema.</p>
+            </ng-template>
+
+            <ng-template pTemplate="footer">
+                <p-button label="Entrar" (click)="irDashboard()"></p-button>
+            </ng-template>
+        </p-card>
+
+
+        <!-- Configuración del Administrador -->
+        <p-card class="admin-card">
+            <ng-template pTemplate="title">
+                Configuración del Administrador
+            </ng-template>
+        
+            <ng-template pTemplate="content">
+                <p>Actualiza la información personal del administrador.</p>
+            </ng-template>
+        
+            <ng-template pTemplate="footer">
+                <p-button label="Entrar" (click)="irConfigAdmin()"></p-button>
+            </ng-template>
+        </p-card>
+
+        <!-- Botón de Cerrar Sesión -->
+        <div class="logout-container mt-4 flex justify-content-center">
+            <p-button label="Cerrar Sesión" severity="danger" icon="pi pi-sign-out" (click)="cerrarSesion()">
+            </p-button>
+        </div>
+        
+        <p-toast></p-toast>
+
+    </div>
+
+
+</div>

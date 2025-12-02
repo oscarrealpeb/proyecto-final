@@ -1,0 +1,173 @@
+/* =========================================
+   FONDO GENERAL OSCURO DE LA PÁGINA
+========================================= */
+:host {
+    display: block;
+    background-color: #0f172a;
+    /* Azul oscuro elegante */
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* =========================================
+   CONTENEDOR DEL HEADER
+========================================= */
+.header-productos {
+    background: #ffffff10;
+    /* Blanco muy transparente */
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    padding: 1.2rem 1.6rem;
+    margin-bottom: 1.2rem;
+}
+
+/* Fila principal BOTONES + FILTROS */
+.header-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+}
+
+/* Contenedor de botones */
+.header-contenido .botones {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Contenedor de filtros */
+.header-contenido .filtros {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Labels blancos para que se vean en fondo oscuro */
+.header-productos label {
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+/* Inputs más claros */
+.header-productos input[pInputText],
+.header-productos .p-inputtext,
+.header-productos .p-cascadeselect {
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+/* =========================================
+   MODAL / FORMULARIO
+========================================= */
+
+:host ::ng-deep .p-dialog {
+    border-radius: 18px !important;
+}
+
+:host ::ng-deep .p-dialog-header {
+    padding: 1.2rem 1.5rem !important;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+:host ::ng-deep .p-dialog-content {
+    padding: 1.5rem !important;
+}
+
+form.form-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+/* Inputs del form */
+form.form-producto input[pInputText],
+form.form-producto textarea {
+    width: 100%;
+    padding: 0.75rem !important;
+    border-radius: 8px !important;
+}
+
+textarea[pInputTextarea] {
+    resize: vertical;
+}
+
+/* Botón guardar */
+:host ::ng-deep button.p-button {
+    padding: 0.9rem !important;
+    border-radius: 10px !important;
+    font-size: 1rem;
+}
+
+/* =========================================
+   PREVIEW DE IMAGEN
+========================================= */
+.preview-img {
+    width: 230px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    /* slate-300 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    margin-top: 5px;
+    display: block;
+}
+
+/* Error message */
+.texto-error,
+:host ::ng-deep p-message {
+    margin-top: -0.3rem;
+}
+
+/* =========================================
+   INPUT ERROR
+========================================= */
+.input-error {
+    border: 1.5px solid #dc2626 !important;
+    /* red-600 */
+    background-color: #fef2f2 !important;
+    /* red-50 */
+}
+
+.input-error:focus {
+    border-color: #b91c1c !important;
+    /* red-700 */
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+    border-radius: 0 !important;
+}
+
+:host ::ng-deep .p-datatable {
+    border-radius: 0 !important;
+}
+
+
+/* Paginator completamente cuadrado y minimalista */
+:host ::ng-deep .p-paginator {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Botones del paginator */
+:host ::ng-deep .p-paginator button,
+:host ::ng-deep .p-paginator .p-paginator-page {
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    /* slate-500 */
+}
+
+.img-producto {
+    width: 150px;
+    /* Ajusta según te guste */
+    height: 120px;
+    object-fit: cover;
+    /* Recorta la imagen sin deformarla */
+    border-radius: 6px;
+}

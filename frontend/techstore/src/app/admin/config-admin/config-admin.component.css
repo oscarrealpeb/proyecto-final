@@ -1,0 +1,39 @@
+.config-container {
+    max-width: 450px;
+    margin: auto;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.campo label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+    margin-left: 2px;
+}
+
+p-password,
+input[pInputText] {
+    width: 100%;
+}
+
+:host ::ng-deep .p-card {
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+}
+
+:host ::ng-deep .p-dialog .p-password {
+    width: 100%;
+}
+
+:host {
+    display: block;
+    background-color: #0f172a;
+    /* Azul oscuro elegante */
+    min-height: 100vh;
+    padding: 2rem;
+}

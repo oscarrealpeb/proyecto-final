@@ -1,0 +1,97 @@
+.carrito-container h2 {
+    margin-bottom: 1rem;
+}
+
+.vacio {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    opacity: .7;
+}
+
+.img-tabla {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.total-container {
+    padding: 1rem;
+    border-top: 1px solid var(--surface-border);
+}
+
+/* =========================================
+   AJUSTE DEL FONDO (si quieres)
+========================================= */
+.carrito-page {
+    background-color: #f5f6fa;
+    min-height: 100vh;
+}
+
+/* =========================================
+   IMAGEN EN TABLA
+========================================= */
+.img-producto {
+    width: 90px;
+    height: 80px;
+    object-fit: cover;
+    /* recorta sin deformar */
+    border-radius: 6px;
+}
+
+/* =========================================
+   CELDAS
+========================================= */
+p-table ::ng-deep .p-datatable td {
+    vertical-align: middle !important;
+}
+
+/* Botones +/- */
+.cantidad {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Ajuste del contenedor total */
+.total-container {
+    padding: 1.3rem;
+    margin-top: 1.3rem;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.carrito-vacio-container {
+    width: 100%;
+    height: calc(100vh - 120px);
+    /* espacio para navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carrito-vacio-box {
+    background: #111827;
+    /* gris oscuro */
+    padding: 40px 50px;
+    border-radius: 16px;
+    text-align: center;
+    color: #e5e7eb;
+    /* gris claro */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.carrito-vacio-box h2 {
+    margin-top: 15px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.icon-empty {
+    font-size: 58px;
+    color: #ffffff;
+    /* azul del preset */
+}

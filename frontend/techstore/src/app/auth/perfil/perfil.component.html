@@ -1,0 +1,163 @@
+<app-navbar></app-navbar>
+
+<p-toast />
+<p-confirmdialog />
+
+<p-card *ngIf="form" class="register-card" header="Configuración de la cuenta">
+  <div class="register-container">
+
+    <form [formGroup]="form" (ngSubmit)="guardarCambios()" class="form-root">
+
+      <!-- DATOS PERSONALES -->
+      <h3>Datos personales</h3>
+
+      <div class="row">
+        <div class="col">
+          <label for="nombres">Nombres *</label>
+          <input id="nombres" pInputText fluid formControlName="nombres" [invalid]="campoInvalido('nombres')"
+            placeholder="Ej: Juan" />
+          <p-message *ngIf="campoInvalido('nombres')" severity="error" size="small" variant="simple">
+            Campo obligatorio
+          </p-message>
+        </div>
+
+        <div class="col">
+          <label for="apellidos">Apellidos *</label>
+          <input id="apellidos" pInputText fluid formControlName="apellidos" [invalid]="campoInvalido('apellidos')"
+            placeholder="Ej: Pérez Gómez" />
+          <p-message *ngIf="campoInvalido('apellidos')" severity="error" size="small" variant="simple">
+            Campo obligatorio
+          </p-message>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="telefono">Teléfono *</label>
+          <input id="telefono" pInputText fluid formControlName="telefono" [invalid]="campoInvalido('telefono')"
+            placeholder="3001234567" />
+          <p-message *ngIf="campoInvalido('telefono')" severity="error" size="small" variant="simple">
+            Debe ser un número de 10 dígitos
+          </p-message>
+        </div>
+
+        <div class="col">
+          <label for="correo">Correo *</label>
+          <input id="correo" pInputText fluid formControlName="correo" [invalid]="campoInvalido('correo')"
+            placeholder="correo@ejemplo.com" />
+          <p-message *ngIf="campoInvalido('correo')" severity="error" size="small" variant="simple">
+            Correo inválido
+          </p-message>
+        </div>
+      </div>
+
+      <!-- DIRECCIÓN -->
+      <h3>Dirección</h3>
+
+      <div class="row">
+        <div class="col">
+          <label for="departamento">Departamento *</label>
+          <input id="departamento" pInputText fluid formControlName="departamento"
+            [invalid]="campoInvalido('departamento')" placeholder="Ej: Nariño" />
+          <p-message *ngIf="campoInvalido('departamento')" severity="error" size="small" variant="simple">
+            Campo obligatorio
+          </p-message>
+        </div>
+
+        <div class="col">
+          <label for="ciudad">Ciudad *</label>
+          <input id="ciudad" pInputText fluid formControlName="ciudad" [invalid]="campoInvalido('ciudad')"
+            placeholder="Ej: Pasto" />
+          <p-message *ngIf="campoInvalido('ciudad')" severity="error" size="small" variant="simple">
+            Campo obligatorio
+          </p-message>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="tipoCalle">Tipo de calle *</label>
+          <input id="tipoCalle" pInputText fluid formControlName="tipoCalle" [invalid]="campoInvalido('tipoCalle')"
+            placeholder="Calle, Carrera, Av." />
+          <p-message *ngIf="campoInvalido('tipoCalle')" severity="error" size="small" variant="simple">
+            Campo obligatorio
+          </p-message>
+        </div>
+
+        <div class="col">
+          <label for="numero1">Número *</label>
+          <div class="numero-row">
+            <input id="numero1" class="numero-mini" pInputText formControlName="numero1"
+              [invalid]="campoInvalido('numero1')" placeholder="#" />
+
+            <input id="numero2" class="numero-mini" pInputText formControlName="numero2"
+              [invalid]="campoInvalido('numero2')" placeholder="15 - 32" />
+          </div>
+          <p-message *ngIf="campoInvalido('numero1') || campoInvalido('numero2')" severity="error" size="small"
+            variant="simple">
+            Número obligatorio
+          </p-message>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col col-full">
+          <label for="complemento">Complemento *</label>
+          <input id="complemento" pInputText fluid formControlName="complemento" [invalid]="campoInvalido('complemento')"
+            placeholder="Apartamento, piso, referencia" />
+        
+          <p-message *ngIf="campoInvalido('complemento')" severity="error" size="small" variant="simple">
+            Campo obligatorio
+          </p-message>
+        </div>
+
+      </div>
+
+      <div class="row">
+        <div class="col col-full">
+          <label for="codigoPostal">Código Postal</label>
+          <input id="codigoPostal" pInputText fluid formControlName="codigoPostal" />
+        </div>
+      </div>
+
+      <!-- SEGURIDAD -->
+      <h3>Cambiar contraseña (opcional)</h3>
+
+      <div class="row">
+        <div class="col">
+          <label for="password">Nueva contraseña</label>
+          <p-password id="password" formControlName="password" fluid [feedback]="false" [toggleMask]="true"
+            [invalid]="campoInvalido('password')">
+          </p-password>
+          <p-message *ngIf="campoInvalido('password')" severity="error" size="small" variant="simple">
+            Mínimo 6 caracteres
+          </p-message>
+        </div>
+
+        <div class="col">
+          <label for="confirmarPassword">Confirmar nueva contraseña</label>
+          <p-password id="confirmarPassword" formControlName="confirmarPassword" fluid [feedback]="false"
+            [toggleMask]="true" [invalid]="form.hasError('noCoinciden') && form.get('confirmarPassword')?.touched">
+          </p-password>
+
+          <p-message *ngIf="form.hasError('noCoinciden') && form.get('confirmarPassword')?.touched" severity="error"
+            size="small" variant="simple">
+            Las contraseñas no coinciden.
+          </p-message>
+        </div>
+      </div>
+
+      <!-- BOTONES -->
+      <div class="row mt-3" style="justify-content: space-between;">
+        <p-button label="Guardar cambios" severity="primary" (click)="confirmarGuardar($event)"
+          [disabled]="form.invalid || form.pristine" />
+
+        <p-button label="Eliminar cuenta" severity="danger" (click)="confirmarEliminar($event)" />
+      </div>
+
+    </form>
+
+  </div>
+</p-card>
+
+<app-footer></app-footer>

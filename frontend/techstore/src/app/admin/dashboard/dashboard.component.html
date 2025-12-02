@@ -1,0 +1,108 @@
+<!-- ============================
+PLACEHOLDER INICIAL
+=============================== -->
+<section *ngIf="!buscaronCompras" class="placeholder-compras">
+    <p>Seleccione un usuario para ver sus compras.</p>
+</section>
+
+
+<!-- ============================
+    SELECTOR ID DE USUARIO
+================================ -->
+<section class="usuario-selector flex align-items-center gap-3">
+
+    <p-select [options]="usuarios" optionLabel="label" optionValue="value" [virtualScroll]="true"
+        [virtualScrollItemSize]="36" placeholder="Seleccionar ID de usuario..." class="w-full md:w-56"
+        [(ngModel)]="usuarioSeleccionado">
+    </p-select>
+
+    <button pButton label="Consultar compras" class="p-button-primary" (click)="consultarComprasUsuario()">
+    </button>
+
+</section>
+
+<p-divider></p-divider>
+
+
+
+
+<!-- ============================
+    SIN COMPRAS
+================================ -->
+<section *ngIf="buscaronCompras && compras.length === 0">
+    <p>No hay compras para este usuario.</p>
+</section>
+
+<!-- ============================
+    COMPRAS PAGINADAS
+================================ -->
+<section *ngIf="buscaronCompras && compras.length > 0">
+
+    <!-- PAGINADOR SUPERIOR -->
+    <p-paginator [rows]="4" [totalRecords]="compras.length" (onPageChange)="cambiarPagina($event)">
+    </p-paginator>
+
+    <!-- GRID DE CARDS -->
+    <div class="card-grid">
+
+        <p-card *ngFor="let c of comprasPaginadas">
+
+            <h3>Compra #{{ c.compraId }}</h3>
+
+            <p>Total: {{ c.total | currency:'USD' }}</p>
+
+            <p-divider></p-divider>
+
+            <h4>Items:</h4>
+
+            <div class="item" *ngFor="let item of c.items">
+                <p>Producto: {{ item.nombreProducto || 'Producto eliminado' }} (ID: {{ item.productoId }})</p>
+                <p>Cantidad: {{ item.cantidad }}</p>
+                <p>Precio unitario: {{ item.precioUnitario | currency:'USD' }}</p>
+                <p-divider></p-divider>
+            </div>
+
+
+        </p-card>
+
+
+
+    </div>
+
+
+    <!-- PAGINADOR INFERIOR -->
+    <p-paginator [rows]="4" [totalRecords]="compras.length" (onPageChange)="cambiarPagina($event)">
+    </p-paginator>
+
+</section>
+
+<h2>Datos generales de la tienda:</h2>
+
+<!-- ============================
+        ESTADÍSTICAS GENERALES
+================================ -->
+<section class="stats-grid">
+    <p-card header="Más vendido">
+        <p>{{ stats?.masVendido?.nombre || '—' }}</p>
+    </p-card>
+
+    <p-card header="Menos vendido">
+        <p>{{ stats?.menosVendido?.nombre || '—' }}</p>
+    </p-card>
+
+    <p-card header="Producto con más stock">
+        <p>{{ stats?.masStock?.nombre || '—' }}</p>
+    </p-card>
+
+    <p-card header="Producto con menos stock">
+        <p>{{ stats?.menosStock?.nombre || '—' }}</p>
+    </p-card>
+
+    <p-card header="Total de stock">
+        <p>{{ stats?.totalStock }}</p>
+    </p-card>
+
+</section>
+
+<p-divider></p-divider>
+

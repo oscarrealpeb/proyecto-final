@@ -1,0 +1,97 @@
+<p-toast></p-toast>
+
+
+<header class="navbar shadow-1 p-3 flex align-items-center">
+
+  <!-- Botón CATEGORÍAS -->
+  <!-- IZQUIERDA -->
+  <div class="navbar-left">
+  
+    <!-- Si estás en HOME,  MOSTRAR DRAWER -->
+    <p-button *ngIf="esHome()" icon="pi pi-bars" text="true" (onClick)="abrirCategorias()">
+    </p-button>
+  
+    <!-- Si estás en otra página, MOSTRAR BOTÓN HOME -->
+    <p-button *ngIf="!esHome()" icon="pi pi-home" text="true" routerLink="/">
+    </p-button>
+  
+  </div>
+
+
+  <!-- DERECHA -->
+  <div class="navbar-right flex align-items-center gap-2 ml-auto">
+
+    <!-- MENU PERFIL -->
+    <p-menu #perfilMenuRef [model]="perfilMenu" [popup]="true" appendTo="body">
+    </p-menu>
+
+
+    <p-button
+      icon="pi pi-user"
+      text="true"
+      (onClick)="perfilMenuRef.toggle($event)">
+    </p-button>
+
+    <!-- CARRITO -->
+    <p-button
+      icon="pi pi-shopping-cart"
+      text="true"
+      routerLink="/carrito">
+
+        <span *ngIf="totalCarrito > 0" class="carrito-badge">
+          {{ totalCarrito }}
+        </span>
+    </p-button>
+  </div>
+
+  <!-- DRAWER CATEGORÍAS -->
+  <p-drawer
+    class="drawer-categorias"
+    [visible]="drawerVisible"
+    position="left"
+    (onHide)="cerrarCategorias()">
+
+    <ng-template pTemplate="header">
+      <span class="font-bold text-lg">Categorías</span>
+    </ng-template>
+
+    <ul class="categorias-lista">
+
+      <!-- TODOS -->
+      <li class="categoria-titulo" (click)="verTodos()">
+        Todos los productos
+      </li>
+
+
+      <!-- CATEGORÍAS -->
+      <li
+        *ngFor="let cat of categorias; let i = index"
+        class="categoria-item">
+
+        <div class="categoria-titulo selectable" (click)="toggleCategoria(i)">
+
+          <span>{{ cat.nombre }}</span>
+
+          <i
+            class="pi"
+            [ngClass]="{
+              'pi-chevron-down': categoriaAbiertaIndex === i,
+              'pi-chevron-right': categoriaAbiertaIndex !== i
+            }">
+          </i>
+        </div>
+
+        <!-- SUBCATEGORÍAS -->
+        <ul class="subcategorias-lista" *ngIf="categoriaAbiertaIndex === i">
+          <li *ngFor="let sub of cat.subcategorias" (click)="filtrarEnProductos(cat.nombre, sub)" class="subcat-click">
+            {{ sub }}
+          </li>
+        </ul>
+
+
+      </li>
+    </ul>
+
+  </p-drawer>
+
+</header>

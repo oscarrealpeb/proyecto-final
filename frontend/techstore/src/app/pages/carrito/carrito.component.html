@@ -1,0 +1,98 @@
+
+  <app-navbar></app-navbar>
+
+    <p-toast></p-toast>
+
+    <div class="carrito-page p-4">
+
+        <!-- ============================
+            HEADER OSCURO
+        ============================ -->
+
+        <h2 class="titulo">Tu carrito</h2>
+
+        <!-- ============================
+            MENSAJE CARRITO VACÍO
+        ============================ -->
+        <!-- CUANDO EL CARRITO ESTÁ VACÍO -->
+
+        <div *ngIf="carrito.length === 0" class="carrito-vacio-container">
+            <div class="carrito-vacio-box">
+                <i class="pi pi-shopping-cart icon-empty"></i>
+                <h2>Tu carrito está vacío</h2>
+            </div>
+        </div>
+
+
+
+
+        <!-- ============================
+            TABLA DEL CARRITO
+        ============================ -->
+        <p-table *ngIf="carrito.length > 0" [value]="carrito" responsiveLayout="scroll">
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Imagen</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                    <th>Acciones</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-item>
+                <tr>
+                    <td>
+                        <img [src]="item.imagen" class="img-producto" />
+                    </td>
+
+                    <td>{{ item.nombre }}</td>
+                    <td>COP {{ item.precio | number:'1.2-2' }}</td>
+
+                    <td>
+                        <div class="flex gap-2 align-items-center">
+                            <p-button icon="pi pi-minus" severity="secondary" (onClick)="disminuir(item)">
+                            </p-button>
+
+                            <span class="cantidad">{{ item.cantidad }}</span>
+
+                            <p-button icon="pi pi-plus" severity="secondary" (onClick)="aumentar(item)">
+                            </p-button>
+                        </div>
+                    </td>
+
+                    <td>
+                        COP {{ (item.precio * item.cantidad) | number:'1.2-2' }}
+                    </td>
+
+                    <td>
+                        <p-button icon="pi pi-trash" severity="danger" (onClick)="eliminar(item.id)">
+                        </p-button>
+                    </td>
+                </tr>
+            </ng-template>
+
+        </p-table>
+
+
+        <!-- ============================
+            TOTAL Y BOTÓN DE COMPRA
+        ============================ -->
+        <div *ngIf="carrito.length > 0" class="total-container flex justify-content-between align-items-center">
+
+            <h2>Total: COP {{ total | number:'1.2-2' }}</h2>
+
+            <p-button label="Finalizar compra" icon="pi pi-check" severity="success" (onClick)="finalizarCompra()">
+            </p-button>
+
+            <p-button *ngIf="carrito.length > 0" label="Vaciar carrito" icon="pi pi-trash" severity="danger"
+                (onClick)="vaciarCarrito()">
+                </p-button>
+
+        </div>
+
+    </div>
+
+    <app-footer></app-footer>

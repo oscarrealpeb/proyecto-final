@@ -1,0 +1,38 @@
+.admin-container {
+    min-height: 100vh;
+    background: #f4f9ff;
+    /* azul tech suave */
+    padding-top: 2rem;
+}
+
+.titulo {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.card-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.admin-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+p-card ::ng-deep .p-card-title {
+    font-size: 1.4rem !important;
+    color: #4c709f;
+}
+
+p-card ::ng-deep .p-card-content p {
+    color: #555;
+}
+
+.admin-container {
+    min-height: 100vh;
+    padding-top: 2rem;
+    background: #0f172a;
+}
+

@@ -1,0 +1,87 @@
+############################
+#      BACKEND (.NET)      #
+############################
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build folders
+bin/
+obj/
+
+# Temp files
+*.log
+*.tlog
+*.tmp
+*.tmp_proj
+*.cache
+*.sqlite
+*.db
+
+# Publish output
+publish/
+out/
+
+############################
+#     ANGULAR FRONTEND     #
+############################
+
+# Node dependencies
+node_modules/
+
+# Angular build output
+dist/
+out-tsc/
+
+# IDE configs
+.idea/
+.vscode/
+*.code-workspace
+
+# Cache files
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+############################
+#       OS / SYSTEM        #
+############################
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+############################
+#     ENVIRONMENT FILES    #
+############################
+
+# Dotenv environment variables
+.env
+.env.*
+
+
+############################
+#     OTHER OPTIONALS      #
+############################
+
+# ASP.NET Core user secrets
+secrets.json
+
+# Testing / Coverage
+coverage/
+*.coverage
+*.cov
+

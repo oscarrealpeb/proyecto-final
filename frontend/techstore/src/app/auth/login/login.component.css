@@ -1,0 +1,71 @@
+/* Contenedor principal */
+.login-wrapper {
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Card de PrimeNG */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Campos */
+.field {
+  margin-bottom: 1.4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  margin-bottom: .3rem;
+  font-weight: 500;
+}
+
+/* Botón centrado */
+.btn-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* Enlace a registro */
+.register-link {
+  text-align: center;
+  margin-top: 1.4rem;
+  font-size: .9rem;
+}
+
+.register-link a {
+  color: var(--primary-500);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+:host ::ng-deep .btn-login-solid.p-button {
+  background-color: var(--p-primary-500) !important;
+  border-color: var(--p-primary-500) !important;
+  color: white !important;
+}
+
+:host ::ng-deep .btn-login-solid.p-button:hover {
+  background-color: var(--p-primary-600) !important;
+  border-color: var(--p-primary-600) !important;
+}
+
+:host ::ng-deep .btn-login-solid.p-button:disabled,
+:host ::ng-deep .btn-login-solid.p-disabled.p-button {
+  background-color: var(--p-primary-300) !important;
+  border-color: var(--p-primary-300) !important;
+  color: white !important;
+  opacity: 0.8;
+}
+
